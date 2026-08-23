@@ -1,0 +1,82 @@
+server:
+  host: "0.0.0.0"
+  port: 8002
+
+camera:
+  fov_deg: 120.0             # Horizontal Field of View (e.g. 120 degrees wide angle)
+  mount_offset_cm: 7.0       # Offset from center of head (+7.0cm = right temple)
+  mount_yaw_deg: 0.0         # Mechanical inward tilt (0.0 = pointing straight ahead)
+
+model:
+  path: "od_service/models/yolo11n.onnx"
+  input_size: 640
+  confidence_threshold: 0.25
+  nms_iou_threshold: 0.45
+
+obstacle_classes:
+  - person
+  - bicycle
+  - car
+  - motorcycle
+  - bus
+  - truck
+  - dog
+  - cat
+  - chair
+  - couch
+  - dining table
+  - bed
+  - bench
+  - fire hydrant
+  - suitcase
+  - backpack
+  - potted plant
+  - toilet
+  - refrigerator
+  - sink
+  - oven
+  - microwave
+  - tv
+  - laptop
+
+frame_filter:
+  enabled: true
+  thumbnail_size: [64, 48]
+  safe_mad_threshold: 8.0
+  low_mad_threshold: 4.0
+  high_mad_threshold: 0.0
+
+corridor:
+  # Trapezoid walking corridor to compensate for right-mounted camera parallax
+  left_ratio_top: 0.25       # Far-field left boundary (top of image)
+  right_ratio_top: 0.75      # Far-field right boundary (top of image)
+  left_ratio_bottom: 0.12    # Near-field left boundary (bottom of image, shifted left)
+  right_ratio_bottom: 0.72   # Near-field right boundary (bottom of image)
+  min_overlap: 0.10
+
+proximity:
+  area_weight: 0.60
+  bottom_weight: 0.40
+
+approach:
+  history_frames: 6
+  min_delta: 0.005
+
+risk:
+  corridor_weight: 0.35
+  proximity_weight: 0.40
+  approach_weight: 0.25
+  high_override_corridor: 0.70
+  high_override_proximity: 0.65
+  approach_upgrade_threshold: 0.80
+
+warning:
+  low_threshold: 0.40
+  high_enter_threshold: 0.70
+  high_exit_threshold: 0.55
+  cooldown_ms: 2500
+
+tracking:
+  iou_threshold: 0.30
+  max_center_distance: 0.20
+  max_age_frames: 10
